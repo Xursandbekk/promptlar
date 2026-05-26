@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 Soatlik Frontend Vibecoding Darslik Rejasi V3</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h2>Vibecoding</h2>
+          <span>Darslik Rejasi V3</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <button class="sidebar-nav-btn active" data-tab="curriculum" onclick="switchTab('curriculum')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          Darslik & Progress
+        </button>
+        <button class="sidebar-nav-btn" data-tab="generator" onclick="switchTab('generator')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          AI Prompt Generator
+        </button>
+        <button class="sidebar-nav-btn" data-tab="notes" onclick="switchTab('notes')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          Amaliy Qaydlar
+        </button>
+        <button class="sidebar-nav-btn" data-tab="chat" onclick="switchTab('chat')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm0 4h8v2H6v-2zm0-8h12v2H6V5z"/></svg>
+          AI Chat Simulator
+        </button>
+        <button class="sidebar-nav-btn" data-tab="projects" onclick="switchTab('projects')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.3l6.5 11.2H5.5L12 5.3z"/></svg>
+          Amaliy Loyihalar
+        </button>
+      </nav>
+      
+      <!-- Theme & Action Panel -->
+      <div class="sidebar-footer">
+        <button id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()">☀️ Yorug'</button>
+        <div class="developer-credit">Created by Antigravity AI</div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="header-meta">
+          <h1>30 Soatlik Frontend Vibecoding</h1>
+          <p class="subtitle">AI Agentlar bilan Dasturlashni O'rganish Boshqaruv Paneli</p>
+        </div>
+        <div class="header-status">
+          <span class="pulse-indicator"></span>
+          <span>Amaliyot Muhiti Faol</span>
+        </div>
+      </header>
+      
+      <!-- VIEW 1: CURRICULUM & PROGRESS -->
+      <div id="view-curriculum" class="view-panel active">
+        
+        <!-- Stats Dashboard Row -->
+        <section class="stats-container">
+          <div class="stat-card progress-circle-card">
+            <div class="stat-visual">
+              <svg class="progress-ring" width="120" height="120">
+                <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                <circle id="progress-circle-svg" class="progress-ring-fill" stroke="var(--accent-glow)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+              </svg>
+              <div id="stat-percentage" class="stat-number">0%</div>
+            </div>
+            <div class="stat-info">
+              <h3>Umumiy Progress</h3>
+              <p>Muvaffaqiyatli bajarilgan darslar nisbati</p>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon-wrapper blue">🏆</div>
+            <div class="stat-content">
+              <h3>Vibecoding Darajangiz</h3>
+              <div id="stat-level-title" class="stat-val">Yangi Boshlovchi</div>
+              <p>Darslar bo'yicha darajangiz oshib boradi</p>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon-wrapper green">⚡</div>
+            <div class="stat-content">
+              <h3>Bajarilgan Soatlar</h3>
+              <div id="stat-completed-count" class="stat-val">0 / 30</div>
+              <p>Jami o'zlashtirilgan darslar soni</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Module Badges Dashboard -->
+        <section class="modules-badges-section">
+          <h2 class="section-title">Modullar bo'yicha Ko'rsatkichlar</h2>
+          <div id="module-badge-grid" class="module-badge-grid">
+            <!-- Populated via Javascript -->
+          </div>
+        </section>
+        
+        <!-- Curriculum Grid Header -->
+        <section class="curriculum-header">
+          <div class="curriculum-title-bar">
+            <h2 class="section-title">O'quv Rejasi Mashg'ulotlari</h2>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="curriculum-search" placeholder="Mavzular yoki topshiriqlarni qidirish...">
+            </div>
+          </div>
+          
+          <!-- Filters Row -->
+          <div class="filter-bar">
+            <button class="module-filter-btn active" data-module="all" onclick="filterCurriculumByModule('all', this)">Barchasi</button>
+            <button class="module-filter-btn" data-module="1-Modul: Kirish" onclick="filterCurriculumByModule('1-Modul: Kirish', this)">1. Kirish</button>
+            <button class="module-filter-btn" data-module="2-Modul: UI Komponentlari" onclick="filterCurriculumByModule('2-Modul: UI Komponentlari', this)">2. UI Komponentlari</button>
+            <button class="module-filter-btn" data-module="3-Modul: Holat va Mantiq" onclick="filterCurriculumByModule('3-Modul: Holat va Mantiq', this)">3. Holat va Mantiq</button>
+            <button class="module-filter-btn" data-module="4-Modul: API va Optimizatsiya" onclick="filterCurriculumByModule('4-Modul: API va Optimizatsiya', this)">4. API & Optimizatsiya</button>
+            <button class="module-filter-btn" data-module="5-Modul: Testlash va Deploy" onclick="filterCurriculumByModule('5-Modul: Testlash va Deploy', this)">5. Testlash & Deploy</button>
+          </div>
+        </section>
+        
+        <!-- Timeline Grid -->
+        <section id="curriculum-timeline" class="curriculum-grid">
+          <!-- Rendered dynamically by app.js -->
+        </section>
+        
+      </div>
+      
+      <!-- VIEW 2: AI PROMPT GENERATOR -->
+      <div id="view-generator" class="view-panel">
+        <div class="tool-view-layout">
+          <div class="tool-settings-panel">
+            <h2 class="section-title">Prompt Sozlamalari</h2>
+            <p class="tool-desc font-sm">Darsni tanlang, maqsadli texnologiyani belgilang va AI agentlari (Claude Code, Gemini, ChatGPT) uchun mukammal vibecoding promptini generatsiya qiling.</p>
+            
+            <div class="form-group">
+              <label for="generator-lesson-select">Mavzu / Darsni tanlang:</label>
+              <select id="generator-lesson-select" class="form-control" onchange="generatePrompt()">
+                <!-- Options populated dynamically -->
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="generator-tech-select">Afzal ko'rilgan Texnologiya:</label>
+              <select id="generator-tech-select" class="form-control" onchange="generatePrompt()">
+                <option value="Vanilla JS (HTML5 & CSS3)">Vanilla HTML5 / Modern CSS / Vanilla JS</option>
+                <option value="React & Tailwind CSS">React & Tailwind CSS</option>
+                <option value="Next.js & Styled Components">Next.js & Styled Components</option>
+                <option value="Vite + React (Zustand & React Query)">Vite + React (Zustand & React Query)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="generator-requirements-input">Qo'shimcha Talablar (Ixtiyoriy):</label>
+              <textarea id="generator-requirements-input" class="form-control text-area" placeholder="Masalan: 'Tugmalar bosilganda ripple effekt qo'shish', 'Qaydlar vaqtini ham saqlash'..." oninput="generatePrompt()"></textarea>
+            </div>
+            
+            <button class="action-btn w-full" onclick="generatePrompt()">Qayta Generatsiya Qilish ⚡</button>
+          </div>
+          
+          <div class="tool-output-panel">
+            <div class="output-header">
+              <h2 class="section-title">Generatsiya Qilingan AI Prompti</h2>
+              <button class="copy-btn" onclick="copyToClipboard('generated-prompt-output')">Nusxalash 📋</button>
+            </div>
+            <textarea id="generated-prompt-output" class="prompt-output-box" readonly></textarea>
+            <div class="prompt-tip">
+              <strong>💡 Maslahat:</strong> Ushbu promptni nusxalab, o'zingiz sozlagan <strong>Claude Code</strong> terminaliga yoki <strong>Gemini/Cursor</strong> chatiga yuboring. U siz uchun o'ta chiroyli va drop-in komponent kodlarini tayyorlab beradi!
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- VIEW 3: NOTES & CODE DRAFTER -->
+      <div id="view-notes" class="view-panel">
+        <div class="notes-workspace-layout">
+          <!-- Notes sidebar -->
+          <div class="notes-sidebar">
+            <h3>Soatlar bo'yicha Qaydlar</h3>
+            <div id="notes-sidebar-list" class="notes-sidebar-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          
+          <!-- Notes Editor Panel -->
+          <div class="notes-editor-container">
+            <div class="notes-editor-header">
+              <div>
+                <h2 id="note-editor-title" class="section-title">Qaydlar tahrirlagichi</h2>
+                <p id="note-editor-assignment" class="note-editor-sub">Darsni tanlang</p>
+              </div>
+              <button class="action-btn success-btn" onclick="saveActiveNote()">Qaydni Saqlash 💾</button>
+            </div>
+            <textarea id="note-main-editor" class="note-main-textarea" placeholder="Bu yerga topshiriq bo'yicha shaxsiy qaydlaringizni yozib borishingiz, AI bergan maslahatlarni yoki yaratgan kod yig'indilaringizni yozib saqlashingiz mumkin. Brauzeringizda saqlanib qoladi!"></textarea>
+          </div>
+        </div>
+      </div>
+      
+      <!-- VIEW 4: AI CHAT SIMULATOR -->
+      <div id="view-chat" class="view-panel">
+        <div class="chat-tool-layout">
+          <div class="chat-sidebar-intro">
+            <h3>🤖 AI Tutor Simulator</h3>
+            <p>Bu erda siz AI agentlari uchun to'g'ri prompt berishni mashq qilishingiz mumkin. Yozgan promptingizni jo'nating, AI sizga uni qanchalik aniq yozganingizni va uni qanday qilib mukammal darajaga yetkazish mumkinligini aytadi!</p>
+            <div class="chat-prompts-helper">
+              <h4>🔥 Yaxshi prompt yozish qoidalari:</h4>
+              <ul>
+                <li>Loyihani aniq tushuntirish</li>
+                <li>Foydalanadigan texnologiyalar stackini belgilash</li>
+                <li>Dizayn va ranglar haqida ma'lumot berish</li>
+                <li>Kod qanday formatda chiqishi kerakligini ta'riflash</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="chat-messages-container">
+            <div id="chat-messages-box" class="chat-messages-box">
+              <!-- Dynamically populated messages -->
+            </div>
+            
+            <div class="chat-input-area">
+              <input type="text" id="chat-user-input" placeholder="Promptingizni bu yerda sinab ko'ring (Masalan: 'Menga Tailwind da shinamgina modal yaratib ber...')" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+              <button class="chat-send-btn" onclick="sendChatMessage()">Yuborish ⚡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: PRACTICAL PROJECTS PREVIEW -->
+      <div id="view-projects" class="view-panel">
+        <h2 class="section-title">Kursning 4 ta Yirik Amaliy Loyihasi</h2>
+        <p class="tool-desc">Kurs davomida vibecoding uslubida noldan yaratilgan professional loyihalar ro'yxati. Har bir loyiha alohida fayllarda to'liq ishchi holatda yozilgan. Ularni to'g'ridan-to'g'ri brauzeringizda ishga tushirib sinab ko'rishingiz mumkin!</p>
+        
+        <div class="projects-preview-grid">
+          
+          <!-- Project 1 -->
+          <div class="project-preview-card">
+            <div class="proj-badge">1-Amaliyot (5-soat)</div>
+            <h3 class="proj-title">Shaxsiy Glassmorphic Landing Page</h3>
+            <p class="proj-desc">AI bilan ishlashning boshlang'ich bosqichida yaratilgan minimalist va premium portfolio sahifasi. Ranglar palitrasi, silliq o'tishlar va to'liq mobil moslashuvchanlikka ega.</p>
+            <div class="proj-features">
+              <span>✦ Glassmorphism UI</span>
+              <span>✦ Custom HSL Theme</span>
+              <span>✦ Contact Form UI</span>
+              <span>✦ Responsive Grid</span>
+            </div>
+            <div class="proj-actions">
+              <a href="projects/1-landing-page/index.html" target="_blank" class="action-btn success-btn w-full text-center no-decor">Loyihani Ishga Tushirish 🚀</a>
+              <a href="file:///c:/Users/ashirboyev/Desktop/asjkjd/projects/1-landing-page/" class="copy-btn text-center mt-xs no-decor">Kodni ko'rish 📁</a>
+            </div>
+          </div>
+          
+          <!-- Project 2 -->
+          <div class="project-preview-card">
+            <div class="proj-badge">2-Amaliyot (12-soat)</div>
+            <h3 class="proj-title">SaaS Admin Dashboard Layout</h3>
+            <p class="proj-desc">Murakkab boshqaruv paneli interfeysi. Chap sidebar, qidiruv paneli va pure CSS/SVG yordamida chizilgan chiroyli dinamik tahlil grafiklarini o'z ichiga oladi.</p>
+            <div class="proj-features">
+              <span>✦ Sidebar & Navbar Layout</span>
+              <span>✦ CSS/SVG Analytics Charts</span>
+              <span>✦ Responsive Sidebar Toggle</span>
+              <span>✦ Modern Data Cards</span>
+            </div>
+            <div class="proj-actions">
+              <a href="projects/2-dashboard/index.html" target="_blank" class="action-btn success-btn w-full text-center no-decor">Loyihani Ishga Tushirish 🚀</a>
+              <a href="file:///c:/Users/ashirboyev/Desktop/asjkjd/projects/2-dashboard/" class="copy-btn text-center mt-xs no-decor">Kodni ko'rish 📁</a>
+            </div>
+          </div>
+          
+          <!-- Project 3 -->
+          <div class="project-preview-card">
+            <div class="proj-badge">3-Amaliyot (19-soat)</div>
+            <h3 class="proj-title">Dynamic Shopping Cart System</h3>
+            <p class="proj-desc">To'liq ishlovchi elektron do'kon savatchasi tizimi. Mahsulotlarni qidirish, toifalar bo'yicha saralash, savatchaga qo'shish, sonini o'zgartirish va narx hisoblash.</p>
+            <div class="proj-features">
+              <span>✦ Add/Remove & Multiplier</span>
+              <span>✦ Category & Text Filters</span>
+              <span>✦ Promo Code Validator</span>
+              <span>✦ LocalStorage Sync</span>
+            </div>
+            <div class="proj-actions">
+              <a href="projects/3-shopping-cart/index.html" target="_blank" class="action-btn success-btn w-full text-center no-decor">Loyihani Ishga Tushirish 🚀</a>
+              <a href="file:///c:/Users/ashirboyev/Desktop/asjkjd/projects/3-shopping-cart/" class="copy-btn text-center mt-xs no-decor">Kodni ko'rish 📁</a>
+            </div>
+          </div>
+          
+          <!-- Project 4 -->
+          <div class="project-preview-card">
+            <div class="proj-badge">4-Amaliyot (25-soat)</div>
+            <h3 class="proj-title">Real-time Crypto Tracker</h3>
+            <p class="proj-desc">Haqiqiy CoinGecko ommaviy API si bilan ishlaydigan kriptovalyuta kursi tahlilchisi. Keshlashtirish tizimi, loading skeletonlari va tarmoq uzilishlariga qarshi chiroyli ogohlantirishlar.</p>
+            <div class="proj-features">
+              <span>✦ Live CoinGecko API Fetch</span>
+              <span>✦ Custom Caching Engine</span>
+              <span>✦ Pulsing Skeleton Loader</span>
+              <span>✦ Retry & Catch Handler</span>
+            </div>
+            <div class="proj-actions">
+              <a href="projects/4-crypto-tracker/index.html" target="_blank" class="action-btn success-btn w-full text-center no-decor">Loyihani Ishga Tushirish 🚀</a>
+              <a href="file:///c:/Users/ashirboyev/Desktop/asjkjd/projects/4-crypto-tracker/" class="copy-btn text-center mt-xs no-decor">Kodni ko'rish 📁</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+    </main>
+  </div>
+  
+  <!-- DETAILS MODAL -->
+  <div id="lesson-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Dars nomi</h2>
+        <button class="modal-close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-grid">
+          <div class="meta-item">
+            <strong>Modul:</strong>
+            <span id="modal-module">Kuting...</span>
+          </div>
+          <div class="meta-item">
+            <strong>Tavsiya etiladigan vositalar:</strong>
+            <div id="modal-tools" class="tool-tags-container">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-block">
+          <h3>📌 Mashg'ulot Tavsifi</h3>
+          <p id="modal-guideline">Batafsil ma'lumot yuklanyapti...</p>
+        </div>
+        
+        <div class="modal-block">
+          <h3>📝 Amaliy topshiriq</h3>
+          <p id="modal-assignment" class="highlighted-assignment">Vazifa yuklanyapti...</p>
+        </div>
+        
+        <div class="modal-block">
+          <div class="block-header-with-action">
+            <h3>💡 Tavsiya etiladigan AI Prompti</h3>
+            <button class="copy-btn font-sm" onclick="copyToClipboard('modal-prompt-text')">Nusxalash 📋</button>
+          </div>
+          <textarea id="modal-prompt-text" class="modal-prompt-box" readonly></textarea>
+        </div>
+        
+        <div class="modal-block">
+          <h3>✍️ Mening dars qaydlarim</h3>
+          <textarea id="modal-notes-area" class="modal-notes-box" placeholder="Ushbu dars bo'yicha foydali ma'lumotlar, kodlar yoki AI maslahatlarini yozib qoldiring..."></textarea>
+          <button class="action-btn font-sm mt-sm" onclick="saveModalNote()">Qaydni saqlash 💾</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
