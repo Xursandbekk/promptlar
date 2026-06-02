@@ -1,0 +1,52 @@
+"<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-time Crypto Tracker - 4-Amaliyot</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-logo">🪙 VibeCrypto</div>
+    <a href="../../index.html" class="back-dashboard-btn">Dashboardga qaytish ↩</a>
+  </header>
+
+  <div class="crypto-container">
+    
+    <!-- Top Meta Row -->
+    <header class="crypto-header">
+      <div>
+        <h1>Kriptovalyuta Kurslari</h1>
+        <p>Haqiqiy CoinGecko API integratsiyasi va SWR keshlashtirish mantiqi (4-Amaliyot)</p>
+      </div>
+      
+      <!-- Utility Actions -->
+      <div class="header-actions">
+        <button class="action-btn error-btn" onclick="simulateNetworkError()">Tarmoq xatoligini simulyatsiya qilish ⚠️</button>
+        <button class="action-btn" onclick="fetchCryptoData(true)">Yangilash 🔄</button>
+      </div>
+    </header>
+
+    <!-- Error Banner Overlay (Hidden by default) -->
+    <div id="error-banner" class="error-banner" style="display: none;">
+      <div class="error-content">
+        <span class="error-icon">⚠️</span>
+        <div class="error-text">
+          <h3>API So'rovida Uzilish Yuz Berdi</h3>
+          <p id="error-message">CoinGecko API so'rovlar limitiga duch kelindi yoki internet yo'q. Keshdagi ma'lumotlar ko'rsatilmoqda.</p>
+        </div>
+      </div>
+      <button class="retry-btn" onclick="retryFetching()">Qayta urinish ⚡</button>
+    </div>
+
+    <!-- Live rates gri
+<truncated 1365 bytes>

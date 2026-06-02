@@ -1,0 +1,99 @@
+"/* Modern E-Commerce Shopping Cart Styling */
+
+:root {
+  --bg-dark: #090e1a;
+  --bg-card: rgba(22, 34, 62, 0.45);
+  --bg-panel: #0f162a;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  
+  --accent-purple: #6366f1;
+  --accent-cyan: #06b6d4;
+  --accent-success: #10b981;
+  --accent-warning: #f59e0b;
+  
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 6px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: rgba(9, 14, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.back-dashboard-btn {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.back-dashboard-btn:hover {
+  background: var(--accent-purple);
+  border-color: transparent;
+}
+
+/* Master Layout */
+.store-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 8%;
+  gap: 32px;
+}
+
+/* Catalog Panel */
+.catalog-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Filter controls */
+.catalog-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items
+<truncated 7243 bytes>
